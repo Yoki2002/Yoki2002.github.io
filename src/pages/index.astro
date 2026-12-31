@@ -1,0 +1,110 @@
+---
+import ProfileLayout from '@/components/ProfileLayout.astro'
+---
+
+<ProfileLayout title='Home'>
+  {/* About Section */}
+  <section id='about' class='scroll-mt-24'>
+    <h2 class='font-editorial-serif mb-5 text-[24px] font-bold tracking-[-0.015em] text-foreground'>
+      <span class='lang-en'>About</span>
+      <span class='lang-zh'>关于我</span>
+    </h2>
+    <div class='glass-card rounded-2xl p-6 sm:p-7'>
+      <div class='about-prose lang-en text-sm leading-[1.82] tracking-[-0.005em] text-foreground/85'>
+        <p>
+          I’m <strong class='text-foreground'>Yuke Chen</strong>. I hold a master’s in Global Communication from The Chinese University of Hong Kong, where I studied global digital platform ecosystems and cross-cultural communication. Before that, I earned my bachelor’s from the Honors Program in Journalism and Communication at Dalian University of Technology, with a secondary focus in computational communication. Those years gave me a global perspective and narrative rigor—still my <strong class='text-foreground'>first lens</strong> for reading the world.
+        </p>
+        <p>
+          My work and thinking center on one core question: how to better deliver user value. Working across <strong class='text-foreground'>user research, AI product building, and go-to-market (GTM)</strong>, I’ve held roles at Xiaomi Global, NIO, EcoFlow, and a Hong Kong fintech team, gaining hands-on experience in consumer insights, brand and social growth, global community, and regional expansion.
+        </p>
+        <p>
+          Along the way, I helped take an AI family-education product from 0 to 1, turning psychological insights into sharp positioning and an MVP through intensive user validation. I’ve also designed AI-native workflows across user research and social operations to multiply team efficiency, while practicing <strong class='text-foreground'>vibe coding</strong> hands-on to stay close to the new paradigm of software creation. I’m convinced that deep human insight, clear systems thinking, restrained design, and agile iteration are what give a product lasting vitality.
+        </p>
+        <p>
+          Outside of work, I’m drawn to business, management, and psychology. To me, they share the same underlying laws, pointing to how the world works, how organizations collaborate, and how people act. I love getting to first principles, distilling ideas that ring true to me into mental models that compound through practice. In a fast-paced routine, reading widely, hiking, and meditation carve out quiet space for me, while I cultivate a lighter, AI-powered way of working and living.
+        </p>
+        <p>
+          Right now, I’m exploring <strong class='text-foreground'>Product-Led Growth (PLG) for AI products</strong>. If any of this resonates, feel free to <a href='mailto:chenyuke2002@outlook.com' class='font-medium text-foreground underline decoration-foreground/30 underline-offset-4 transition-colors hover:decoration-foreground'>reach out</a>—I’d love to connect and exchange ideas.
+        </p>
+      </div>
+      <div class='about-prose lang-zh text-sm leading-[1.88] tracking-[0.01em] text-foreground/85'>
+        <p>
+          我是<strong class='text-foreground'>陈宇珂（Yuke）</strong>，香港中文大学全球传播硕士，研究全球数字平台生态与跨文化沟通；本科就读于大连理工大学新闻与传播学院实验班，兼修计算传播。这段求学经历赋予了我全球视野与叙事分析能力，至今仍是我观察世界的<strong class='text-foreground'>第一视角</strong>。
+        </p>
+        <p>
+          我的工作与思考始终围绕一个核心问题：如何更好地交付用户价值。沿着<strong class='text-foreground'>用户研究、AI 产品构建与 GTM</strong> 这条主线，我先后在 Xiaomi Global、NIO、EcoFlow 及香港 Fintech 团队历练，积累了用户洞察、品牌与社媒增长、全球社区运营及区域市场拓展的一线经验。
+        </p>
+        <p>
+          此外，我参与了一款家庭教育 AI 产品从 0 到 1 的构建，在密集的用户验证中，将心理学洞察转化为清晰的产品定位与 MVP。我也搭建了覆盖用研与社媒运营的 AI-native workflow 以放大团队效率，并通过深入实践 <strong class='text-foreground'>Vibe Coding</strong>，贴近新一代软件的构建范式。我确信，对人性的深刻洞察、清晰的系统思考、克制的产品设计与敏捷迭代，是打造真正有生命力产品的关键。
+        </p>
+        <p>
+          工作之余，我对商业、管理学与心理学充满热情。在我看来，它们共享相通的底层规律，分别指向世界如何运转、组织如何协作，以及人如何行动。我热衷于探究事物的本质原理，将真正认同的原则沉淀进心智模型，在实践中形成认知复利。快节奏的日常里，广泛阅读、徒步与冥想帮我留出安静的空隙；同时，我也在践行一种更轻盈、由 AI 驱动的工作与生活方式。
+        </p>
+        <p>
+          目前，我正在探索 <strong class='text-foreground'>AI 产品的 Product-Led Growth</strong>。如果你对以上话题有共鸣，欢迎随时<a href='mailto:chenyuke2002@outlook.com' class='font-medium text-foreground underline decoration-foreground/30 underline-offset-4 transition-colors hover:decoration-foreground'>联系我</a>，一起展开有趣的探讨~
+        </p>
+      </div>
+    </div>
+  </section>
+
+  {/* Explore More Section */}
+  <section id='explore' class='scroll-mt-24'>
+    <h2 class='font-editorial-serif mb-4 text-[20px] font-bold tracking-[-0.015em] text-foreground'>
+      <span class='lang-en'>Explore More</span>
+      <span class='lang-zh'>更多内容</span>
+    </h2>
+    <div class='grid grid-cols-1 gap-3.5 sm:grid-cols-2'>
+      <a
+        href='/experience'
+        class='glass-card group flex flex-col justify-between rounded-2xl p-5 no-underline'
+        data-astro-prefetch
+      >
+        <div>
+          <div class='flex items-center justify-between gap-2'>
+            <h3 class='text-[15.5px] font-semibold text-foreground'>
+              <span class='lang-en'>Experience</span>
+              <span class='lang-zh'>经历</span>
+            </h3>
+            <span class='text-sm text-muted-foreground transition-transform duration-200 group-hover:translate-x-1 group-hover:text-foreground'>
+              →
+            </span>
+          </div>
+          <p class='mt-2 text-[13.5px] leading-[1.7] text-muted-foreground'>
+            <span class='lang-en'>
+              4 roles across AI startup, Fintech, NIO &amp; Xiaomi Global, plus 3 computational communication studies.
+            </span>
+            <span class='lang-zh'>
+              AI 创业、Fintech、蔚来与小米 4 段实战经历，以及 3 项计算传播研究。
+            </span>
+          </p>
+        </div>
+      </a>
+
+      <a
+        href='/awards'
+        class='glass-card group flex flex-col justify-between rounded-2xl p-5 no-underline'
+        data-astro-prefetch
+      >
+        <div>
+          <div class='flex items-center justify-between gap-2'>
+            <h3 class='text-[15.5px] font-semibold text-foreground'>
+              <span class='lang-en'>Honors &amp; Awards</span>
+              <span class='lang-zh'>荣誉与奖项</span>
+            </h3>
+            <span class='text-sm text-muted-foreground transition-transform duration-200 group-hover:translate-x-1 group-hover:text-foreground'>
+              →
+            </span>
+          </div>
+          <p class='mt-2 text-[13.5px] leading-[1.7] text-muted-foreground'>
+            <span class='lang-en'>
+              Selected national entrepreneurship competitions and academic honors.
+            </span>
+            <span class='lang-zh'>
+              “挑战杯”、“互联网+”等国家级创新创业竞赛与学业荣誉精选。
+            </span>
+          </p>
+        </div>
+      </a>
+    </div>
+  </section>
+</ProfileLayout>

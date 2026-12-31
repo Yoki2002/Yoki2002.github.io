@@ -1,0 +1,438 @@
+---
+import { Image } from 'astro:assets'
+
+import { Icon } from 'astro-pure/user'
+import PageLayout from '@/layouts/BaseLayout.astro'
+import config from '@/site-config'
+
+interface Props {
+  title: string
+  showSidebar?: boolean
+}
+
+const { title, showSidebar = true } = Astro.props
+
+const imagePath = config.logo.src
+const images = import.meta.glob<{ default: ImageMetadata }>(
+  '/src/assets/*.{jpeg,jpg,png,gif,avif,webp}'
+)
+if (!images[imagePath])
+  throw new Error(
+    `"${imagePath}" does not exist in glob: "src/assets/*.{jpeg,jpg,png,gif,avif,webp}"`
+  )
+
+const focusAreas = [
+  { en: 'AI Products & Agents', zh: 'AI 产品与智能体' },
+  { en: 'Product-Led Growth', zh: '产品驱动增长' },
+  { en: 'User Research & Psychology', zh: '用户研究与心理学' }
+]
+---
+
+<PageLayout meta={{ title }}>
+  <main class='mx-auto w-full pt-4 pb-16 sm:pt-8'>
+    <div
+      class={showSidebar
+        ? 'grid grid-cols-1 gap-10 md:grid-cols-[250px_1fr] lg:grid-cols-[270px_1fr] lg:gap-14'
+        : 'mx-auto max-w-4xl'}
+    >
+      {/* Left Sidebar: Profile Card */}
+      {
+        showSidebar && (
+          <aside class='animate flex flex-col items-center text-center md:sticky md:top-24 md:self-start'>
+        <div
+          class='glass-avatar size-44 sm:size-48 cursor-pointer overflow-hidden rounded-full border-2 border-white/90 bg-muted shadow-[0_10px_28px_-10px_rgba(15,23,42,0.18)] ring-1 ring-black/6 dark:border-white/15'
+        >
+          <Image
+            src={images[imagePath]()}
+            alt={config.logo.alt || 'YUKE CHEN'}
+            class='h-full w-full object-cover object-top'
+            loading='eager'
+            fetchpriority='high'
+          />
+        </div>
+
+        <h1 class='font-editorial-serif mt-6 text-[30px] sm:text-[32px] font-bold leading-tight tracking-[-0.015em] text-[#1e293b] dark:text-foreground'>
+          Yuke Chen
+        </h1>
+        <p class='mt-2 text-[15px] sm:text-[15.5px] font-medium tracking-[-0.005em] text-foreground/80'>
+          <span class='lang-en'>AI Product &amp; GTM</span>
+          <span class='lang-zh'>AI 产品与增长</span>
+        </p>
+        <p class='mt-1.5 text-[14.5px] font-normal text-[#475569] dark:text-muted-foreground'>
+          <span class='lang-en'>The Chinese University of Hong Kong</span>
+          <span class='lang-zh'>香港中文大学</span>
+        </p>
+
+        {/* Social Icons (Row 1: External Profiles) */}
+        <div class='mt-4 flex items-center justify-center gap-x-3'>
+          <a
+            href='https://github.com/Yoki2002'
+            target='_blank'
+            rel='noopener noreferrer'
+            aria-label='GitHub'
+            class='glass-pill flex size-9 items-center justify-center rounded-full text-muted-foreground hover:text-foreground'
+          >
+            <Icon name='github' class='size-4' />
+          </a>
+
+          <a
+            href='https://x.com/YOKi20020112'
+            target='_blank'
+            rel='noopener noreferrer'
+            aria-label='X'
+            class='glass-pill flex size-9 items-center justify-center rounded-full text-muted-foreground hover:text-foreground'
+          >
+            <svg viewBox='0 0 24 24' fill='currentColor' class='size-3.5' aria-hidden='true'>
+              <path d='M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z' />
+            </svg>
+          </a>
+
+          <a
+            href='https://www.linkedin.com/in/yukechen/'
+            target='_blank'
+            rel='noopener noreferrer'
+            aria-label='LinkedIn'
+            class='glass-pill flex size-9 items-center justify-center rounded-full text-muted-foreground hover:text-foreground'
+          >
+            <svg viewBox='0 0 24 24' fill='currentColor' class='size-4' aria-hidden='true'>
+              <path d='M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z' />
+            </svg>
+          </a>
+        </div>
+
+        {/* Action Pills (Row 2: CV, Email, WeChat) */}
+        <div class='mt-3 flex flex-wrap items-center justify-center gap-2'>
+          <a
+            href='#'
+            onclick='return false;'
+            aria-label='CV'
+            title='CV (PDF coming soon)'
+            class='glass-pill inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-medium text-foreground/85 hover:text-foreground'
+          >
+            <svg
+              viewBox='0 0 24 24'
+              fill='none'
+              stroke='currentColor'
+              stroke-width='1.8'
+              stroke-linecap='round'
+              stroke-linejoin='round'
+              class='size-3.5'
+              aria-hidden='true'
+            >
+              <path d='M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z' />
+              <polyline points='14 2 14 8 20 8' />
+              <line x1='16' y1='13' x2='8' y2='13' />
+              <line x1='16' y1='17' x2='8' y2='17' />
+              <line x1='10' y1='9' x2='8' y2='9' />
+            </svg>
+            <span class='lang-en'>CV</span>
+            <span class='lang-zh'>简历</span>
+          </a>
+
+          <div class='relative'>
+            <button
+              id='emailTrigger'
+              type='button'
+              aria-label='Email'
+              aria-expanded='false'
+              aria-controls='emailPopover'
+              class='glass-pill inline-flex cursor-pointer items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-medium text-foreground/85 hover:text-foreground'
+            >
+              <Icon name='email' class='size-3.5' />
+              <span class='lang-en'>Email</span>
+              <span class='lang-zh'>邮箱</span>
+            </button>
+
+            <div
+              id='emailPopover'
+              role='dialog'
+              aria-label='Email address'
+              class='social-popover pointer-events-none absolute bottom-full left-1/2 z-40 mb-3 w-max -translate-x-1/2 translate-y-1 rounded-xl border border-white/10 bg-[#182230] px-4 py-3 text-center text-white opacity-0 shadow-xl transition-all duration-200'
+            >
+              <p class='whitespace-nowrap text-[13px] font-medium tracking-tight text-white/95 select-all'>
+                chenyuke2002@outlook.com
+              </p>
+              <div class='mt-2.5 flex items-center justify-center gap-2'>
+                <a
+                  href='mailto:chenyuke2002@outlook.com'
+                  class='inline-flex items-center gap-1.5 rounded-lg bg-white/12 px-3 py-1.5 text-xs font-medium text-white transition-colors hover:bg-white/22 hover:text-white'
+                >
+                  <Icon name='email' class='size-3.5' />
+                  <span class='lang-en'>Send Email</span>
+                  <span class='lang-zh'>发送邮件</span>
+                </a>
+                <button
+                  id='copyEmailBtn'
+                  type='button'
+                  class='inline-flex cursor-pointer items-center rounded-lg border border-white/15 px-2.5 py-1.5 text-xs font-medium text-white/85 transition-colors hover:bg-white/10 hover:text-white'
+                >
+                  <span class='copy-label-en lang-en'>Copy</span>
+                  <span class='copy-label-zh lang-zh'>复制</span>
+                </button>
+              </div>
+              <span
+                aria-hidden='true'
+                class='absolute -bottom-1.5 left-1/2 size-3 -translate-x-1/2 rotate-45 border-r border-b border-white/10 bg-[#182230]'
+              />
+            </div>
+          </div>
+
+          <div class='relative'>
+            <button
+              id='wechatTrigger'
+              type='button'
+              aria-label='WeChat'
+              aria-expanded='false'
+              aria-controls='wechatPopover'
+              class='glass-pill inline-flex cursor-pointer items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-medium text-foreground/85 hover:text-foreground'
+            >
+              <svg viewBox='0 0 24 24' fill='currentColor' class='size-3.5' aria-hidden='true'>
+                <path d='M8.691 2.188C3.891 2.188 0 5.476 0 9.53c0 2.212 1.17 4.203 3.002 5.55a.59.59 0 0 1 .213.665l-.39 1.48c-.019.07-.048.141-.048.213 0 .163.13.295.29.295a.326.326 0 0 0 .167-.054l1.903-1.114a.864.864 0 0 1 .717-.098 10.16 10.16 0 0 0 2.837.403c.276 0 .543-.027.811-.05-.857-2.578.157-4.972 1.932-6.446 1.703-1.415 3.882-1.98 5.853-1.838-.576-3.583-4.196-6.348-8.596-6.348zM5.785 5.991c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178A1.17 1.17 0 0 1 4.623 7.17c0-.651.52-1.18 1.162-1.18zm5.813 0c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178 1.17 1.17 0 0 1-1.162-1.178c0-.651.52-1.18 1.162-1.18zm5.34 2.867c-1.797-.052-3.746.512-5.28 1.786-1.72 1.428-2.687 3.72-1.78 6.22.942 2.453 3.666 4.229 6.884 4.229.826 0 1.622-.12 2.361-.336a.722.722 0 0 1 .598.082l1.584.926a.272.272 0 0 0 .14.047c.134 0 .24-.111.24-.247 0-.06-.023-.12-.038-.177l-.327-1.233a.582.582 0 0 1-.023-.156.49.49 0 0 1 .201-.398C23.024 18.48 24 16.82 24 14.98c0-3.21-2.931-5.837-6.656-6.088V8.89c-.135-.01-.27-.027-.407-.03zm-2.53 3.274c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983.976.976 0 0 1-.969-.983c0-.542.434-.982.97-.982zm4.844 0c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983.976.976 0 0 1-.969-.983c0-.542.434-.982.969-.982z' />
+              </svg>
+              <span class='lang-en'>WeChat</span>
+              <span class='lang-zh'>微信</span>
+            </button>
+
+            <div
+              id='wechatPopover'
+              role='dialog'
+              aria-label='WeChat ID'
+              class='social-popover pointer-events-none absolute bottom-full left-1/2 z-40 mb-3 w-max -translate-x-1/2 translate-y-1 rounded-xl border border-white/10 bg-[#182230] px-4 py-3 text-center text-white opacity-0 shadow-xl transition-all duration-200'
+            >
+              <p class='whitespace-nowrap text-[13px] font-medium tracking-tight text-white/95 select-all'>
+                <span class='lang-en'>WeChat: </span>
+                <span class='lang-zh'>微信号：</span>15381787345
+              </p>
+              <div class='mt-2.5 flex items-center justify-center'>
+                <button
+                  id='copyWechatBtn'
+                  type='button'
+                  class='inline-flex cursor-pointer items-center rounded-lg bg-white/12 px-3 py-1.5 text-xs font-medium text-white transition-colors hover:bg-white/22'
+                >
+                  <span class='copy-label-en lang-en'>Copy WeChat ID</span>
+                  <span class='copy-label-zh lang-zh'>复制微信号</span>
+                </button>
+              </div>
+              <span
+                aria-hidden='true'
+                class='absolute -bottom-1.5 left-1/2 size-3 -translate-x-1/2 rotate-45 border-r border-b border-white/10 bg-[#182230]'
+              />
+            </div>
+          </div>
+        </div>
+
+        {/* Focus Areas / Interests Glass Box */}
+        <div class='glass-card mt-6 w-full rounded-2xl p-5 text-left'>
+          <h2 class='text-[15px] font-semibold tracking-[-0.01em] text-foreground'>
+            <span class='lang-en'>Interests</span>
+            <span class='lang-zh'>关注方向</span>
+          </h2>
+          <div class='mt-3 flex flex-wrap gap-2'>
+            {
+              focusAreas.map((item) => (
+                <span class='glass-pill rounded-full px-3 py-1 text-xs font-medium text-foreground/80'>
+                  <span class='lang-en'>{item.en}</span>
+                  <span class='lang-zh'>{item.zh}</span>
+                </span>
+              ))
+            }
+          </div>
+        </div>
+      </aside>
+        )
+      }
+
+      {/* Right Main Column */}
+      <div id='content' class='animate flex min-w-0 flex-col gap-y-10'>
+        <slot />
+      </div>
+    </div>
+  </main>
+</PageLayout>
+
+<style is:global>
+  .glass-card {
+    background: linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.82),
+      rgba(248, 250, 252, 0.62)
+    );
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(15, 23, 42, 0.08);
+    box-shadow:
+      0 6px 24px -10px rgba(15, 23, 42, 0.08),
+      0 1px 2px rgba(15, 23, 42, 0.03),
+      inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    cursor: pointer;
+    transition:
+      transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 0.32s ease,
+      background 0.32s ease;
+    will-change: transform;
+  }
+
+  .dark .glass-card {
+    background: linear-gradient(
+      145deg,
+      rgba(30, 32, 38, 0.68),
+      rgba(20, 22, 26, 0.48)
+    );
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    box-shadow:
+      0 8px 28px -10px rgba(0, 0, 0, 0.45),
+      inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  }
+
+  .glass-card:hover {
+    transform: translateY(-3px) scale(1.012);
+    border-color: rgba(15, 23, 42, 0.18);
+    box-shadow:
+      0 16px 34px -14px rgba(15, 23, 42, 0.14),
+      0 2px 6px rgba(15, 23, 42, 0.04),
+      inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  }
+
+  .dark .glass-card:hover {
+    border-color: rgba(255, 255, 255, 0.2);
+  }
+
+  .glass-card:active,
+  .glass-card.is-pressed {
+    transform: scale(0.972);
+    box-shadow:
+      0 4px 12px -6px rgba(15, 23, 42, 0.12),
+      inset 0 1px 0 rgba(255, 255, 255, 0.75);
+  }
+
+  .glass-avatar {
+    transition:
+      transform 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.36s ease;
+  }
+
+  .glass-avatar:hover {
+    transform: scale(1.035);
+    box-shadow: 0 16px 36px -10px rgba(15, 23, 42, 0.24);
+  }
+
+  .glass-avatar:active,
+  .glass-avatar.is-pressed {
+    transform: scale(0.95);
+  }
+
+  .glass-pill {
+    background: rgba(255, 255, 255, 0.75);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(15, 23, 42, 0.09);
+    transition:
+      transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 0.25s ease,
+      border-color 0.25s ease;
+  }
+
+  .dark .glass-pill {
+    background: rgba(255, 255, 255, 0.06);
+    border-color: rgba(255, 255, 255, 0.11);
+  }
+
+  .glass-pill:hover {
+    transform: translateY(-1px) scale(1.04);
+    border-color: rgba(15, 23, 42, 0.22);
+    background: rgba(15, 23, 42, 0.04);
+  }
+
+  .dark .glass-pill:hover {
+    border-color: rgba(255, 255, 255, 0.22);
+    background: rgba(255, 255, 255, 0.1);
+  }
+
+  .glass-pill:active {
+    transform: scale(0.94);
+  }
+
+  .about-prose p + p {
+    margin-top: 1.25rem;
+  }
+
+  .social-popover.is-open {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translate(-50%, 0);
+  }
+</style>
+
+<script>
+  const interactiveCards = document.querySelectorAll('.glass-card, .glass-avatar')
+  interactiveCards.forEach((el) => {
+    el.addEventListener('pointerdown', () => {
+      el.classList.add('is-pressed')
+    })
+    const release = () => {
+      window.setTimeout(() => el.classList.remove('is-pressed'), 120)
+    }
+    el.addEventListener('pointerup', release)
+    el.addEventListener('pointerleave', release)
+    el.addEventListener('pointercancel', release)
+  })
+
+  const popovers = [
+    {
+      trigger: document.getElementById('emailTrigger'),
+      popover: document.getElementById('emailPopover')
+    },
+    {
+      trigger: document.getElementById('wechatTrigger'),
+      popover: document.getElementById('wechatPopover')
+    }
+  ]
+
+  const closeAllPopovers = () => {
+    popovers.forEach(({ trigger, popover }) => {
+      popover?.classList.remove('is-open')
+      trigger?.setAttribute('aria-expanded', 'false')
+    })
+  }
+
+  popovers.forEach(({ trigger, popover }) => {
+    trigger?.addEventListener('click', (e) => {
+      e.stopPropagation()
+      const wasOpen = popover?.classList.contains('is-open') ?? false
+      closeAllPopovers()
+      if (!wasOpen) {
+        popover?.classList.add('is-open')
+        trigger.setAttribute('aria-expanded', 'true')
+      }
+    })
+    popover?.addEventListener('click', (e) => {
+      e.stopPropagation()
+    })
+  })
+
+  document.addEventListener('click', closeAllPopovers)
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeAllPopovers()
+  })
+
+  const bindCopy = (btnId: string, text: string, defaultEn: string, defaultZh: string) => {
+    const btn = document.getElementById(btnId)
+    btn?.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(text)
+        const enEl = btn.querySelector('.copy-label-en')
+        const zhEl = btn.querySelector('.copy-label-zh')
+        if (enEl) enEl.textContent = 'Copied!'
+        if (zhEl) zhEl.textContent = '已复制'
+        window.setTimeout(() => {
+          if (enEl) enEl.textContent = defaultEn
+          if (zhEl) zhEl.textContent = defaultZh
+        }, 1500)
+      } catch {}
+    })
+  }
+
+  bindCopy('copyEmailBtn', 'chenyuke2002@outlook.com', 'Copy', '复制')
+  bindCopy('copyWechatBtn', '15381787345', 'Copy WeChat ID', '复制微信号')
+</script>

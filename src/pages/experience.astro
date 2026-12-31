@@ -1,0 +1,531 @@
+---
+import ProfileLayout from '@/components/ProfileLayout.astro'
+
+interface ExperiencePoint {
+  leadEn: string
+  bodyEn: string
+  leadZh: string
+  bodyZh: string
+}
+
+interface CampaignMedia {
+  id: string
+  titleEn: string
+  titleZh: string
+  badgeEn?: string
+  badgeZh?: string
+  gradient: string
+  href?: string
+  videoSrc?: string
+  poster?: string
+}
+
+interface ExperienceItem {
+  orgEn: string
+  orgZh: string
+  roleEn: string
+  roleZh: string
+  locationEn?: string
+  locationZh?: string
+  date: string
+  points: ExperiencePoint[]
+  media?: CampaignMedia[]
+}
+
+const experiences: ExperienceItem[] = [
+  {
+    orgEn: 'AI Family Education',
+    orgZh: 'AI 家庭教育',
+    roleEn: 'Core Founding Member · Product & PLG',
+    roleZh: '核心主创 · Product & PLG',
+    date: '2025.09 – 2026.12',
+    points: [
+      {
+        leadEn: '0→1 Product Positioning & MVP Definition',
+        bodyEn:
+          'Conducted market research and in-depth user interviews to iterate personas, journeys, pain points, and solutions—defining product positioning and the MVP, and shipping with a full-stack team.',
+        leadZh: '0→1 产品定位与 MVP 定义',
+        bodyZh:
+          '市场调研与深度用户访谈，系统迭代用户画像、用户旅程、核心痛点与解决方案，明确产品市场定位与 MVP 方案，并协同全栈团队完成落地交付。'
+      },
+      {
+        leadEn: 'AI Product Architecture & Interaction Design',
+        bodyEn:
+          'Defined multi-turn dialogue logic, value delivery, and memory mechanisms at the Agent layer; oversaw app information architecture and low-interruption UX.',
+        leadZh: 'AI 产品架构与交互设计',
+        bodyZh:
+          'Agent 策略层多轮对话逻辑、价值定义与记忆设计；App 交互层统筹整体信息架构与低打扰的界面体验。'
+      },
+      {
+        leadEn: 'PLG Design & Cold Start',
+        bodyEn:
+          'Connected in-product growth mechanisms with external content acquisition to build a seed community—linking early acquisition, beta validation, and product iteration.',
+        leadZh: 'PLG 增长设计与冷启动',
+        bodyZh:
+          '打通产品增长机制与外部内容获客，触达受众并沉淀种子用户社群，持续贯通早期获客、内测验证与产品优化。'
+      },
+      {
+        leadEn: 'AI-Native Workflows & Iteration',
+        bodyEn:
+          'Built AI workflows across market research, user modeling, product design, and community operations; practiced Vibe Coding to accelerate prototyping and team velocity.',
+        leadZh: 'AI-Native 工作流搭建与迭代',
+        bodyZh:
+          '构建覆盖市场调研、用户建模、产品设计与内容社群运营的 AI Workflow；深入实践 Vibe Coding 贯通原型验证，提升团队协作与项目推进效率。'
+      }
+    ]
+  },
+  {
+    orgEn: 'Fintech Startup Team',
+    orgZh: 'Fintech Startup Team',
+    roleEn: 'Product Narrative & Market Growth',
+    roleZh: '产品叙事 & 市场增长',
+    date: '2024.02 – 2025.02',
+    points: [
+      {
+        leadEn: 'Product Positioning & Global Content Growth',
+        bodyEn:
+          'Led brand positioning and narrative strategy for a new product based on global fintech trends and competitive research.',
+        leadZh: '产品定位与海外内容增长',
+        bodyZh: '结合海外金融科技趋势与竞品研究，负责新产品品牌定位与内容叙事体系搭建。'
+      },
+      {
+        leadEn: '0→1 Cold Start & Ecosystem Expansion',
+        bodyEn:
+          'Orchestrated early-bird cold-start campaigns and global growth initiatives across international KOLs, ecosystem partners, and mainstream media PR (including 36Kr).',
+        leadZh: '0→1 冷启动与多维生态破圈',
+        bodyZh:
+          '统筹新产品早鸟冷启动及多场海外增长活动，联动海外 KOL、生态合作项目及 36氪等主流媒体 PR 传播。'
+      }
+    ]
+  },
+  {
+    orgEn: 'NIO',
+    orgZh: '蔚来（NIO）',
+    roleEn: 'User Research · NIO Life',
+    roleZh: '用户研究 · NIO Life',
+    date: '2023.06 – 2023.09',
+    points: [
+      {
+        leadEn: 'Multi-Method User Research & Product Strategy',
+        bodyEn:
+          'Combined owner interviews, surveys, competitive analysis, and review/order data to uncover core needs and pain points in outdoor camping scenarios, guiding new product design and value propositions.',
+        leadZh: '多维用研与新品策略',
+        bodyZh:
+          '综合运用车主访谈、问卷调研、竞品拆解及评价与订单数据分析，挖掘户外露营场景核心需求与痛点，支撑新品设计与卖点提炼。'
+      },
+      {
+        leadEn: 'Audience Positioning & Commercial Conversion',
+        bodyEn:
+          'Established a weekly user and sales insights cadence, partnering with product and marketing teams to refine audience segmentation and translate insights into e-commerce campaigns that drove sequential category growth.',
+        leadZh: '人群定位与商业转化',
+        bodyZh:
+          '建立周度用户与销售洞察机制，协同产品及营销团队校准细分人群定位，并将策略落地多场电商活动，带动目标品类销量环比增长。'
+      }
+    ]
+  },
+  {
+    orgEn: 'Xiaomi Global',
+    orgZh: '小米集团（Xiaomi Global）',
+    roleEn: 'Global Community & Social Operations',
+    roleZh: '海外社区 & 社媒运营',
+    date: '2022.11 – 2023.03',
+    points: [
+      {
+        leadEn: 'Global Community Operations & User Co-Creation',
+        bodyEn:
+          'Managed Xiaomi Community operations for the German market—overseeing global product and OS updates, Xiaomi Review Crew recruitment, and regularly organizing large-scale Mi Fan community events.',
+        leadZh: '海外社区运营与用户共创',
+        bodyZh:
+          '负责德国市场 Xiaomi Community 运营，统筹海外新品与国际版系统动态、产品测评招募（Xiaomi Review Crew），定期组织大型米粉社区活动。'
+      },
+      {
+        leadEn: 'Global Social Growth & Integrated Marketing Campaigns',
+        bodyEn:
+          'Optimized Instagram content strategy from audience insights; co-planned global campaigns including Thanksgiving, Xiaomi Imagery Awards, and Mi Orange Run.',
+        leadZh: '全球社媒增长与整合营销活动',
+        bodyZh:
+          '基于受众洞察优化 Instagram 内容策略；参与策划感恩节、小米国际摄影大赛、Mi Orange Run 等全球 Campaign。'
+      },
+      {
+        leadEn: 'Social Data Analysis & Strategy Support',
+        bodyEn:
+          'Analyzed global social performance and engagement data using Python and SQL, independently delivering a strategic report to inform annual global social planning.',
+        leadZh: '社媒数据分析与策略支持',
+        bodyZh:
+          '运用 Python 与 SQL 分析海外社媒运营与互动数据，独立输出全球社媒策略分析报告，为年度运营规划提供数据支撑。'
+      }
+    ],
+    media: [
+      {
+        id: 'thanksgiving',
+        titleEn: 'Thanksgiving Campaign',
+        titleZh: '感恩节全球活动',
+        badgeEn: 'Campaign',
+        badgeZh: '全球活动',
+        gradient: 'from-[#2c2520] via-[#4a3525] to-[#1e1b18]',
+        href: 'https://www.youtube.com/watch?v=t5ryGVMz4mQ',
+        poster: 'https://i.ytimg.com/vi/t5ryGVMz4mQ/hqdefault.jpg'
+      },
+      {
+        id: 'imagery-awards',
+        titleEn: 'Xiaomi Imagery Awards',
+        titleZh: '小米国际摄影大赛',
+        badgeEn: 'Global',
+        badgeZh: '全球影赛',
+        gradient: 'from-[#182230] via-[#273a52] to-[#131820]',
+        href: 'https://www.youtube.com/watch?v=HznxBOCoXRQ',
+        poster: 'https://i.ytimg.com/vi/HznxBOCoXRQ/hqdefault.jpg'
+      }
+    ]
+  }
+]
+interface ResearchItem {
+  titleEn: string
+  titleZh: string
+  dateEn: string
+  dateZh: string
+  tags: string[]
+  pointsEn: string[]
+  pointsZh: string[]
+}
+
+const researchProjects: ResearchItem[] = [
+  {
+    titleEn: 'Coupled Evolution Mechanism of Online Public Opinion Communication',
+    titleZh: '网络舆情传播的耦合演化机制研究',
+    dateEn: 'Oct 2022 – May 2023',
+    dateZh: '2022.10 – 2023.05',
+    tags: ['fsQCA', 'Longitudinal Analysis'],
+    pointsEn: [
+      'Investigated 60 online public opinion events between 2020 and 2022 and built a structured analysis database.',
+      'Applied fuzzy-set qualitative comparative analysis (fsQCA) to identify influential factors and configurational pathways in opinion dissemination.',
+      'Conducted longitudinal analysis of configuration changes across years, addressing the temporal limitation of QCA.'
+    ],
+    pointsZh: [
+      '调研 2020–2022 年间 60 起网络舆情事件，搭建结构化分析数据库。',
+      '运用模糊集定性比较分析（fsQCA）识别舆情传播中的核心影响因素与组态路径。',
+      '开展跨年份组态变化的纵向分析，弥补传统静态 QCA 在时间维度上的局限。'
+    ]
+  },
+  {
+    titleEn: 'Sentiment Analysis and Visualization of Short-Video Comments',
+    titleZh: '短视频评论的情感分析与可视化研究',
+    dateEn: 'Mar 2022 – Jun 2022',
+    dateZh: '2022.03 – 2022.06',
+    tags: ['Python', 'Sentiment Analysis', 'TikTok'],
+    pointsEn: [
+      "Used Python to scrape 50,000 comments from six Western influencers' TikTok videos and developed a coding scheme for categorization.",
+      'Conducted lexicon-based sentiment analysis and examined the correlation between video content and comment emotions to clarify how emotion shapes dissemination effectiveness.'
+    ],
+    pointsZh: [
+      '使用 Python 抓取 6 位海外红人 TikTok 视频下的 5 万条评论，并建立编码分类体系。',
+      '基于情感词典开展情绪分析，探究视频内容、评论情绪与传播效果之间的相关性。'
+    ]
+  },
+  {
+    titleEn: 'CNN-Based Image Emotion Classification',
+    titleZh: '基于 CNN 的图像情绪分类研究',
+    dateEn: 'Sep 2021 – Dec 2021',
+    dateZh: '2021.09 – 2021.12',
+    tags: ['CNN', 'Computational Communication'],
+    pointsEn: [
+      'Independently designed an image emotion recognition program based on a convolutional neural network (CNN).',
+      'Completed the experimental analysis report for the Computational Communication course.'
+    ],
+    pointsZh: [
+      '独立设计并实现基于卷积神经网络（CNN）的图像情绪识别程序。',
+      '完成计算传播课程的实验分析与研究报告。'
+    ]
+  }
+]
+---
+
+<ProfileLayout title='Experience' showSidebar={false}>
+  <section id='experience' class='scroll-mt-24'>
+    <h2 class='font-editorial-serif mb-6 text-[24px] font-bold tracking-[-0.015em] text-foreground'>
+      <span class='lang-en'>Experience</span>
+      <span class='lang-zh'>经历</span>
+    </h2>
+    <div class='flex flex-col gap-y-5'>
+      {
+        experiences.map((exp) => (
+          <article class='glass-card rounded-2xl p-6 sm:p-7'>
+            <div class='flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between'>
+              <div>
+                <h3 class='text-[17px] font-semibold tracking-[-0.01em] text-foreground'>
+                  <span class='lang-en'>{exp.orgEn}</span>
+                  <span class='lang-zh'>{exp.orgZh}</span>
+                </h3>
+                <p class='mt-1 text-sm font-medium text-muted-foreground'>
+                  <span class='lang-en'>{exp.roleEn}</span>
+                  <span class='lang-zh'>{exp.roleZh}</span>
+                </p>
+              </div>
+              <span class='w-fit shrink-0 rounded-full border border-border/70 bg-muted/60 px-3 py-1 text-xs font-medium tabular-nums text-muted-foreground'>
+                {exp.date}
+              </span>
+            </div>
+
+            <ul class='mt-4 space-y-2.5 text-sm leading-[1.8] text-foreground/85'>
+              {exp.points.map((pt) => (
+                <li class='relative pl-4'>
+                  <span
+                    aria-hidden='true'
+                    class='absolute left-0 top-[0.65em] size-1.5 rounded-full bg-foreground/45'
+                  />
+                  <span class='lang-en'>
+                    <strong class='font-semibold text-foreground'>{pt.leadEn}: </strong>
+                    {pt.bodyEn}
+                  </span>
+                  <span class='lang-zh'>
+                    <strong class='font-semibold text-foreground'>{pt.leadZh}：</strong>
+                    {pt.bodyZh}
+                  </span>
+                </li>
+              ))}
+            </ul>
+
+            {exp.media && exp.media.length > 0 && (
+              <div class='mt-4 border-t border-border/50 pt-3.5'>
+                <div class='grid max-w-xs grid-cols-2 gap-2.5'>
+                  {exp.media.map((item) =>
+                    item.href ? (
+                      <a
+                        href={item.href}
+                        target='_blank'
+                        rel='noopener noreferrer'
+                        class='media-thumb group relative aspect-video overflow-hidden rounded-lg border border-black/8 bg-neutral-900 text-left shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md dark:border-white/10'
+                      >
+                        {item.poster ? (
+                          <img
+                            src={item.poster}
+                            alt={item.titleEn}
+                            loading='lazy'
+                            class='h-full w-full object-cover transition-transform duration-500 group-hover:scale-105'
+                          />
+                        ) : (
+                          <div class={`h-full w-full bg-gradient-to-br ${item.gradient}`} />
+                        )}
+                        <div class='absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-black/10' />
+                        {(item.badgeEn || item.badgeZh) && (
+                          <span class='absolute right-1.5 top-1.5 rounded-full border border-white/20 bg-black/45 px-1.5 py-0.5 text-[9px] font-medium leading-none text-white/90 backdrop-blur-md'>
+                            <span class='lang-en'>{item.badgeEn}</span>
+                            <span class='lang-zh'>{item.badgeZh}</span>
+                          </span>
+                        )}
+                        <div class='absolute inset-0 flex items-center justify-center'>
+                          <span class='flex size-6 items-center justify-center rounded-full border border-white/35 bg-white/20 text-white backdrop-blur-md transition-transform duration-300 group-hover:scale-110 group-hover:bg-white/30'>
+                            <svg viewBox='0 0 24 24' fill='currentColor' class='ms-0.5 size-2.5' aria-hidden='true'>
+                              <path d='M8 5.14v14l11-7-11-7z' />
+                            </svg>
+                          </span>
+                        </div>
+                        <div class='absolute inset-x-1.5 bottom-1 flex items-center justify-between gap-1'>
+                          <span class='truncate text-[10px] font-medium text-white/95'>
+                            <span class='lang-en'>{item.titleEn}</span>
+                            <span class='lang-zh'>{item.titleZh}</span>
+                          </span>
+                          <span class='shrink-0 text-[9px] text-white/75'>↗</span>
+                        </div>
+                      </a>
+                    ) : (
+                      <button
+                        type='button'
+                        data-video-trigger
+                        data-video-src={item.videoSrc ?? ''}
+                        data-title-en={item.titleEn}
+                        data-title-zh={item.titleZh}
+                        class='media-thumb group relative aspect-video w-full cursor-pointer overflow-hidden rounded-lg border border-black/8 bg-neutral-900 text-left shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md dark:border-white/10'
+                      >
+                        {item.poster ? (
+                          <img
+                            src={item.poster}
+                            alt={item.titleEn}
+                            loading='lazy'
+                            class='h-full w-full object-cover transition-transform duration-500 group-hover:scale-105'
+                          />
+                        ) : (
+                          <div class={`h-full w-full bg-gradient-to-br ${item.gradient}`} />
+                        )}
+                        <div class='absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-black/10' />
+                        {(item.badgeEn || item.badgeZh) && (
+                          <span class='absolute right-1.5 top-1.5 rounded-full border border-white/20 bg-black/45 px-1.5 py-0.5 text-[9px] font-medium leading-none text-white/90 backdrop-blur-md'>
+                            <span class='lang-en'>{item.badgeEn}</span>
+                            <span class='lang-zh'>{item.badgeZh}</span>
+                          </span>
+                        )}
+                        <div class='absolute inset-0 flex items-center justify-center'>
+                          <span class='flex size-6 items-center justify-center rounded-full border border-white/35 bg-white/20 text-white backdrop-blur-md transition-transform duration-300 group-hover:scale-110 group-hover:bg-white/30'>
+                            <svg viewBox='0 0 24 24' fill='currentColor' class='ms-0.5 size-2.5' aria-hidden='true'>
+                              <path d='M8 5.14v14l11-7-11-7z' />
+                            </svg>
+                          </span>
+                        </div>
+                        <div class='absolute inset-x-1.5 bottom-1 flex items-center justify-between gap-1'>
+                          <span class='truncate text-[10px] font-medium text-white/95'>
+                            <span class='lang-en'>{item.titleEn}</span>
+                            <span class='lang-zh'>{item.titleZh}</span>
+                          </span>
+                        </div>
+                      </button>
+                    )
+                  )}
+                </div>
+              </div>
+            )}
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  {/* Selected Research Section */}
+  <section id='research' class='scroll-mt-24 pt-2'>
+    <h2 class='font-editorial-serif mb-5 text-[22px] font-bold tracking-[-0.015em] text-foreground'>
+      <span class='lang-en'>Selected Research</span>
+      <span class='lang-zh'>研究项目</span>
+    </h2>
+    <div class='flex flex-col gap-y-4'>
+      {
+        researchProjects.map((proj) => (
+          <article class='glass-card rounded-2xl p-5 sm:p-6'>
+            <div class='flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between'>
+              <div class='min-w-0'>
+                <h3 class='text-[15.5px] font-semibold leading-snug tracking-[-0.01em] text-foreground'>
+                  <span class='lang-en'>{proj.titleEn}</span>
+                  <span class='lang-zh'>{proj.titleZh}</span>
+                </h3>
+                <div class='mt-2 flex flex-wrap gap-1.5'>
+                  {proj.tags.map((tag) => (
+                    <span class='rounded-full border border-border/60 bg-muted/50 px-2.5 py-0.5 text-[11px] font-medium text-muted-foreground'>
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              </div>
+              <span class='w-fit shrink-0 rounded-full border border-border/70 bg-muted/60 px-3 py-1 text-xs font-medium tabular-nums text-muted-foreground'>
+                <span class='lang-en'>{proj.dateEn}</span>
+                <span class='lang-zh'>{proj.dateZh}</span>
+              </span>
+            </div>
+
+            <ul class='lang-en mt-3.5 space-y-2 text-[13.5px] leading-[1.78] text-foreground/80'>
+              {proj.pointsEn.map((pt) => (
+                <li class='relative pl-4'>
+                  <span
+                    aria-hidden='true'
+                    class='absolute left-0 top-[0.65em] size-1.5 rounded-full bg-foreground/40'
+                  />
+                  {pt}
+                </li>
+              ))}
+            </ul>
+            <ul class='lang-zh mt-3.5 space-y-2 text-[13.5px] leading-[1.82] text-foreground/80'>
+              {proj.pointsZh.map((pt) => (
+                <li class='relative pl-4'>
+                  <span
+                    aria-hidden='true'
+                    class='absolute left-0 top-[0.65em] size-1.5 rounded-full bg-foreground/40'
+                  />
+                  {pt}
+                </li>
+              ))}
+            </ul>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  {/* Video Preview Modal */}
+  <div
+    id='videoModal'
+    role='dialog'
+    aria-modal='true'
+    aria-label='Campaign Video'
+    class='video-modal pointer-events-none fixed inset-0 z-50 flex items-center justify-center bg-black/65 p-4 opacity-0 backdrop-blur-sm transition-opacity duration-200'
+  >
+    <div
+      id='videoModalBox'
+      class='relative w-full max-w-2xl overflow-hidden rounded-2xl border border-white/15 bg-[#12161f] shadow-2xl'
+    >
+      <div class='flex items-center justify-between border-b border-white/10 px-4 py-3'>
+        <h3 class='text-sm font-medium text-white/95'>
+          <span id='videoModalTitleEn' class='lang-en'></span>
+          <span id='videoModalTitleZh' class='lang-zh'></span>
+        </h3>
+        <button
+          id='closeVideoModal'
+          type='button'
+          aria-label='Close'
+          class='flex size-7 cursor-pointer items-center justify-center rounded-full text-white/70 transition-colors hover:bg-white/10 hover:text-white'
+        >
+          ✕
+        </button>
+      </div>
+      <div class='relative aspect-video w-full bg-black'>
+        <video id='videoModalPlayer' controls playsinline class='hidden h-full w-full'></video>
+        <div
+          id='videoModalPlaceholder'
+          class='flex h-full w-full flex-col items-center justify-center gap-2 px-6 text-center text-sm text-white/70'
+        >
+          <span class='lang-en'>Video link / file coming soon</span>
+          <span class='lang-zh'>视频文件或链接待接入</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</ProfileLayout>
+
+<style>
+  .video-modal.is-open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+</style>
+
+<script>
+  const modal = document.getElementById('videoModal')
+  const modalBox = document.getElementById('videoModalBox')
+  const closeBtn = document.getElementById('closeVideoModal')
+  const player = document.getElementById('videoModalPlayer') as HTMLVideoElement | null
+  const placeholder = document.getElementById('videoModalPlaceholder')
+  const titleEnEl = document.getElementById('videoModalTitleEn')
+  const titleZhEl = document.getElementById('videoModalTitleZh')
+
+  const closeModal = () => {
+    modal?.classList.remove('is-open')
+    if (player) {
+      player.pause()
+      player.removeAttribute('src')
+      player.load()
+    }
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-video-trigger]').forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation()
+      const src = btn.dataset.videoSrc || ''
+      if (titleEnEl) titleEnEl.textContent = btn.dataset.titleEn || ''
+      if (titleZhEl) titleZhEl.textContent = btn.dataset.titleZh || ''
+      if (src && player && placeholder) {
+        player.src = src
+        player.classList.remove('hidden')
+        placeholder.classList.add('hidden')
+      } else if (player && placeholder) {
+        player.classList.add('hidden')
+        placeholder.classList.remove('hidden')
+      }
+      modal?.classList.add('is-open')
+    })
+  })
+
+  closeBtn?.addEventListener('click', closeModal)
+  modal?.addEventListener('click', (e) => {
+    if (e.target === modal) closeModal()
+  })
+  modalBox?.addEventListener('click', (e) => e.stopPropagation())
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeModal()
+  })
+</script>

@@ -1,0 +1,84 @@
+---
+import ProfileLayout from '@/components/ProfileLayout.astro'
+
+interface AwardItem {
+  titleEn: string
+  titleZh: string
+  subtitleEn: string
+  subtitleZh: string
+  dateEn: string
+  dateZh: string
+}
+
+const awards: AwardItem[] = [
+  {
+    titleEn: 'Bronze Award, "Challenge Cup" National College Student Business Plan Competition',
+    titleZh: '“挑战杯”中国大学生创业计划竞赛 · 国赛铜奖',
+    subtitleEn: 'National Innovation & Entrepreneurship Competition',
+    subtitleZh: '国家级创新创业竞赛',
+    dateEn: 'Aug 2022',
+    dateZh: '2022.08'
+  },
+  {
+    titleEn:
+      'Second Prize, 8th China International "Internet+" Innovation and Entrepreneurship Competition',
+    titleZh: '第八届中国国际“互联网+”大学生创新创业大赛 · 二等奖',
+    subtitleEn: 'Innovation & Entrepreneurship Competition',
+    subtitleZh: '创新创业竞赛',
+    dateEn: 'Jul 2022',
+    dateZh: '2022.07'
+  },
+  {
+    titleEn: 'National E-Commerce "Innovation, Creation & Entrepreneurship" Challenge',
+    titleZh: '全国大学生电子商务“创新、创意及创业”挑战赛',
+    subtitleEn: 'National E-Commerce Entrepreneurship Competition',
+    subtitleZh: '全国大学生电子商务三创赛',
+    dateEn: 'May 2022',
+    dateZh: '2022.05'
+  },
+  {
+    titleEn: 'Learning Excellence Award',
+    titleZh: '学习优秀奖学金',
+    subtitleEn: 'Academic Honor · Dalian University of Technology',
+    subtitleZh: '学业荣誉 · 大连理工大学',
+    dateEn: 'Jun 2021',
+    dateZh: '2021.06'
+  },
+  {
+    titleEn: 'Outstanding Individual Award for Social Practice',
+    titleZh: '社会实践优秀个人',
+    subtitleEn: 'Campus Honor · Dalian University of Technology',
+    subtitleZh: '社会实践荣誉 · 大连理工大学',
+    dateEn: 'Jun 2021',
+    dateZh: '2021.06'
+  }
+]
+---
+
+<ProfileLayout title='Awards' showSidebar={false}>
+  <section id='awards' class='scroll-mt-24'>
+    <h2 class='font-editorial-serif mb-6 text-[24px] font-bold tracking-[-0.015em] text-foreground'>
+      <span class='lang-en'>Selected Honors &amp; Awards</span>
+      <span class='lang-zh'>精选荣誉与奖项</span>
+    </h2>
+    <div class='grid grid-cols-1 gap-3 sm:grid-cols-2'>
+      {
+        awards.map((award) => (
+          <article class='glass-card flex items-start justify-between gap-3 rounded-xl p-4'>
+            <h3 class='text-sm font-medium leading-relaxed text-foreground/90'>
+              <span class='lang-en'>{award.titleEn}</span>
+              <span class='lang-zh'>{award.titleZh}</span>
+            </h3>
+            <span class='mt-0.5 shrink-0 rounded-full border border-border/70 bg-muted/60 px-2.5 py-0.5 text-[11px] font-medium tabular-nums text-muted-foreground'>
+              <span class='lang-en'>{award.dateEn}</span>
+              <span class='lang-zh'>{award.dateZh}</span>
+            </span>
+          </article>
+        ))
+      }
+      <div class='flex items-center justify-center rounded-xl border border-dashed border-border/70 bg-muted/25 p-4 text-center text-muted-foreground/70'>
+        <span class='text-lg tracking-[0.3em] select-none'>···</span>
+      </div>
+    </div>
+  </section>
+</ProfileLayout>
