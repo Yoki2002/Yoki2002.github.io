@@ -160,21 +160,17 @@ const experiences: ExperienceItem[] = [
         id: 'thanksgiving',
         titleEn: 'Thanksgiving Campaign',
         titleZh: '感恩节全球活动',
-        badgeEn: 'Campaign',
-        badgeZh: '全球活动',
         gradient: 'from-[#2c2520] via-[#4a3525] to-[#1e1b18]',
         href: 'https://www.youtube.com/watch?v=t5ryGVMz4mQ',
-        poster: 'https://i.ytimg.com/vi/t5ryGVMz4mQ/hqdefault.jpg'
+        poster: '/images/xiaomi-thanksgiving.jpg'
       },
       {
         id: 'imagery-awards',
         titleEn: 'Xiaomi Imagery Awards',
         titleZh: '小米国际摄影大赛',
-        badgeEn: 'Global',
-        badgeZh: '全球影赛',
         gradient: 'from-[#182230] via-[#273a52] to-[#131820]',
         href: 'https://www.youtube.com/watch?v=HznxBOCoXRQ',
-        poster: 'https://i.ytimg.com/vi/HznxBOCoXRQ/hqdefault.jpg'
+        poster: '/images/xiaomi-imagery-awards.jpg'
       }
     ]
   }
@@ -287,15 +283,15 @@ const researchProjects: ResearchItem[] = [
 
             {exp.media && exp.media.length > 0 && (
               <div class='mt-4 border-t border-border/50 pt-3.5'>
-                <div class='grid max-w-xs grid-cols-2 gap-2.5'>
-                  {exp.media.map((item) =>
-                    item.href ? (
-                      <a
-                        href={item.href}
-                        target='_blank'
-                        rel='noopener noreferrer'
-                        class='media-thumb group relative aspect-video overflow-hidden rounded-lg border border-black/8 bg-neutral-900 text-left shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md dark:border-white/10'
-                      >
+                <div class='grid max-w-xs grid-cols-2 gap-3'>
+                  {exp.media.map((item) => (
+                    <a
+                      href={item.href}
+                      target='_blank'
+                      rel='noopener noreferrer'
+                      class='group flex flex-col gap-1.5 no-underline'
+                    >
+                      <div class='relative aspect-video overflow-hidden rounded-lg border border-black/10 bg-neutral-900 shadow-sm transition-all duration-300 group-hover:-translate-y-0.5 group-hover:shadow-md dark:border-white/10'>
                         {item.poster ? (
                           <img
                             src={item.poster}
@@ -306,70 +302,16 @@ const researchProjects: ResearchItem[] = [
                         ) : (
                           <div class={`h-full w-full bg-gradient-to-br ${item.gradient}`} />
                         )}
-                        <div class='absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-black/10' />
-                        {(item.badgeEn || item.badgeZh) && (
-                          <span class='absolute right-1.5 top-1.5 rounded-full border border-white/20 bg-black/45 px-1.5 py-0.5 text-[9px] font-medium leading-none text-white/90 backdrop-blur-md'>
-                            <span class='lang-en'>{item.badgeEn}</span>
-                            <span class='lang-zh'>{item.badgeZh}</span>
-                          </span>
-                        )}
-                        <div class='absolute inset-0 flex items-center justify-center'>
-                          <span class='flex size-6 items-center justify-center rounded-full border border-white/35 bg-white/20 text-white backdrop-blur-md transition-transform duration-300 group-hover:scale-110 group-hover:bg-white/30'>
-                            <svg viewBox='0 0 24 24' fill='currentColor' class='ms-0.5 size-2.5' aria-hidden='true'>
-                              <path d='M8 5.14v14l11-7-11-7z' />
-                            </svg>
-                          </span>
-                        </div>
-                        <div class='absolute inset-x-1.5 bottom-1 flex items-center justify-between gap-1'>
-                          <span class='truncate text-[10px] font-medium text-white/95'>
-                            <span class='lang-en'>{item.titleEn}</span>
-                            <span class='lang-zh'>{item.titleZh}</span>
-                          </span>
-                          <span class='shrink-0 text-[9px] text-white/75'>↗</span>
-                        </div>
-                      </a>
-                    ) : (
-                      <button
-                        type='button'
-                        data-video-trigger
-                        data-video-src={item.videoSrc ?? ''}
-                        data-title-en={item.titleEn}
-                        data-title-zh={item.titleZh}
-                        class='media-thumb group relative aspect-video w-full cursor-pointer overflow-hidden rounded-lg border border-black/8 bg-neutral-900 text-left shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md dark:border-white/10'
-                      >
-                        {item.poster ? (
-                          <img
-                            src={item.poster}
-                            alt={item.titleEn}
-                            loading='lazy'
-                            class='h-full w-full object-cover transition-transform duration-500 group-hover:scale-105'
-                          />
-                        ) : (
-                          <div class={`h-full w-full bg-gradient-to-br ${item.gradient}`} />
-                        )}
-                        <div class='absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-black/10' />
-                        {(item.badgeEn || item.badgeZh) && (
-                          <span class='absolute right-1.5 top-1.5 rounded-full border border-white/20 bg-black/45 px-1.5 py-0.5 text-[9px] font-medium leading-none text-white/90 backdrop-blur-md'>
-                            <span class='lang-en'>{item.badgeEn}</span>
-                            <span class='lang-zh'>{item.badgeZh}</span>
-                          </span>
-                        )}
-                        <div class='absolute inset-0 flex items-center justify-center'>
-                          <span class='flex size-6 items-center justify-center rounded-full border border-white/35 bg-white/20 text-white backdrop-blur-md transition-transform duration-300 group-hover:scale-110 group-hover:bg-white/30'>
-                            <svg viewBox='0 0 24 24' fill='currentColor' class='ms-0.5 size-2.5' aria-hidden='true'>
-                              <path d='M8 5.14v14l11-7-11-7z' />
-                            </svg>
-                          </span>
-                        </div>
-                        <div class='absolute inset-x-1.5 bottom-1 flex items-center justify-between gap-1'>
-                          <span class='truncate text-[10px] font-medium text-white/95'>
-                            <span class='lang-en'>{item.titleEn}</span>
-                            <span class='lang-zh'>{item.titleZh}</span>
-                          </span>
-                        </div>
-                      </button>
-                    )
-                  )}
+                      </div>
+                      <div class='flex items-center justify-between gap-1 px-0.5 text-[11px] font-medium text-muted-foreground transition-colors group-hover:text-foreground'>
+                        <span class='truncate'>
+                          <span class='lang-en'>{item.titleEn}</span>
+                          <span class='lang-zh'>{item.titleZh}</span>
+                        </span>
+                        <span class='shrink-0 text-[10px] opacity-70'>↗</span>
+                      </div>
+                    </a>
+                  ))}
                 </div>
               </div>
             )}
